@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Ifenna — PE/IB Analyst Training Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0b;
+    --ink-2: #3a3832;
+    --ink-3: #7a7670;
+    --paper: #f5f2ec;
+    --paper-2: #ede9e1;
+    --paper-3: #e3dfd5;
+    --accent: #c8490a;
+    --accent-2: #e8660f;
+    --green: #1a5c2e;
+    --green-bg: #e8f5ec;
+    --blue: #0c3d78;
+    --blue-bg: #e6eef8;
+    --amber: #7a4a00;
+    --amber-bg: #fdf3e0;
+    --red: #8c1a1a;
+    --red-bg: #fce8e8;
+    --border: rgba(15,14,11,0.12);
+    --border-strong: rgba(15,14,11,0.25);
+    --radius: 6px;
+    --radius-lg: 10px;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --shadow: 0 1px 3px rgba(15,14,11,0.08), 0 4px 16px rgba(15,14,11,0.04);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 52px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    color: var(--paper);
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .nav-brand span { color: var(--accent-2); }
+  .nav-tabs { display: flex; gap: 2px; }
+  .nav-tab {
+    padding: 6px 14px; border-radius: var(--radius);
+    font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    color: rgba(245,242,236,0.55);
+    background: none; border: none; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-tab:hover { color: var(--paper); background: rgba(255,255,255,0.06); }
+  .nav-tab.active { color: var(--paper); background: rgba(255,255,255,0.12); }
+
+  /* LAYOUT */
+  .page { display: none; padding: 2rem; max-width: 860px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* PAGE HEADER */
+  .page-header { margin-bottom: 2rem; }
+  .page-header h1 {
+    font-family: var(--font-display); font-size: 32px; font-weight: 400;
+    color: var(--ink); letter-spacing: -0.02em; line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .page-header h1 em { color: var(--accent); font-style: italic; }
+  .page-header p { color: var(--ink-3); font-size: 14px; }
+
+  /* ASSESSMENT BANNER */
+  .assessment-banner {
+    background: var(--ink); color: var(--paper);
+    border-radius: var(--radius-lg); padding: 1.25rem 1.5rem;
+    margin-bottom: 1.75rem; position: relative; overflow: hidden;
+  }
+  .assessment-banner::before {
+    content: ''; position: absolute; right: -20px; top: -20px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(200,73,10,0.15);
+  }
+  .assessment-banner .label {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent-2); margin-bottom: 6px; font-weight: 600;
+  }
+  .assessment-banner p { font-size: 13.5px; color: rgba(245,242,236,0.75); line-height: 1.7; }
+
+  /* MODULE CARDS */
+  .module-list { display: flex; flex-direction: column; gap: 10px; }
+  .module-card {
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    background: white; overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .module-card:hover { box-shadow: var(--shadow); }
+  .module-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 1rem 1.25rem; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .module-header:hover { background: var(--paper); }
+  .module-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .module-meta { flex: 1; }
+  .module-code {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--ink-3); margin-bottom: 2px;
+  }
+  .module-title { font-weight: 600; font-size: 14.5px; color: var(--ink); margin-bottom: 1px; }
+  .module-sub { font-size: 12px; color: var(--ink-3); font-style: italic; }
+  .module-toggle { color: var(--ink-3); font-size: 18px; flex-shrink: 0; transition: transform 0.2s; }
+  .module-toggle.open { transform: rotate(180deg); }
+  .module-body { display: none; border-top: 1px solid var(--border); }
+  .module-body.open { display: block; }
+
+  /* PROJECT */
+  .project-item { border-bottom: 1px solid var(--border); }
+  .project-item:last-child { border-bottom: none; }
+  .project-header {
+    padding: 0.875rem 1.25rem 0.875rem 2.25rem;
+    cursor: pointer; display: flex; align-items: flex-start; gap: 10px;
+    transition: background 0.15s;
+  }
+  .project-header:hover { background: var(--paper); }
+  .project-header .proj-meta { flex: 1; }
+  .proj-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .badge {
+    font-size: 10.5px; font-weight: 600; padding: 2px 8px;
+    border-radius: 3px; font-family: var(--font-mono);
+  }
+  .badge-found { background: var(--green-bg); color: var(--green); }
+  .badge-int { background: var(--blue-bg); color: var(--blue); }
+  .badge-adv { background: var(--amber-bg); color: var(--amber); }
+  .badge-exp { background: var(--red-bg); color: var(--red); }
+  .badge-type { background: var(--paper-2); color: var(--ink-2); }
+  .proj-title { font-weight: 600; font-size: 13.5px; color: var(--ink); }
+  .project-body { display: none; padding: 0 1.25rem 1.25rem 2.25rem; }
+  .project-body.open { display: block; }
+  .info-block {
+    background: var(--paper); border-radius: var(--radius);
+    padding: 0.75rem 1rem; margin-bottom: 10px; border-left: 3px solid var(--border-strong);
+  }
+  .info-block.dataset { border-left-color: var(--blue); }
+  .info-block.scenario { border-left-color: var(--accent); }
+  .info-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 700; margin-bottom: 4px; font-family: var(--font-mono);
+  }
+  .info-block.dataset .info-label { color: var(--blue); }
+  .info-block.scenario .info-label { color: var(--accent); }
+  .info-block p { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+  .task-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 700; color: var(--ink-3); margin: 12px 0 6px;
+    font-family: var(--font-mono);
+  }
+  ol.tasks { padding-left: 18px; }
+  ol.tasks li { font-size: 13px; color: var(--ink-2); margin-bottom: 5px; line-height: 1.6; }
+  .deliverable-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .deliv-chip {
+    font-size: 11.5px; padding: 5px 10px; border-radius: var(--radius);
+    font-family: var(--font-mono); flex: 1; min-width: 160px;
+  }
+  .deliv-chip.learning { background: var(--blue-bg); color: var(--blue); }
+  .deliv-chip.output { background: var(--green-bg); color: var(--green); }
+  .deliv-chip strong { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 2px; }
+
+  /* ROADMAP */
+  .roadmap-list { display: flex; flex-direction: column; gap: 0; }
+  .roadmap-item { display: flex; gap: 16px; position: relative; }
+  .roadmap-item::before {
+    content: ''; position: absolute; left: 76px; top: 0; bottom: 0;
+    width: 1px; background: var(--border-strong);
+  }
+  .roadmap-item:first-child::before { top: 16px; }
+  .roadmap-item:last-child::before { bottom: calc(100% - 16px); top: 0; }
+  .week-label {
+    width: 70px; flex-shrink: 0; text-align: right;
+    font-size: 11px; color: var(--ink-3); padding-top: 10px;
+    font-family: var(--font-mono); line-height: 1.4;
+  }
+  .roadmap-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    flex-shrink: 0; margin-top: 10px; margin-left: 9px; z-index: 1;
+    border: 2px solid white; box-shadow: 0 0 0 2px var(--border-strong);
+  }
+  .roadmap-card {
+    flex: 1; padding: 0.875rem 1rem; margin: 6px 0 6px 10px;
+    border-radius: var(--radius-lg); border: 1px solid var(--border);
+    background: white;
+  }
+  .roadmap-card h3 { font-weight: 600; font-size: 13.5px; margin-bottom: 2px; }
+  .roadmap-card .focus { font-size: 12px; color: var(--ink-3); font-style: italic; margin-bottom: 8px; }
+  .roadmap-card ul { padding-left: 16px; }
+  .roadmap-card ul li { font-size: 12px; color: var(--ink-2); margin-bottom: 3px; }
+  .target-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 1.5rem; }
+  .target-chip {
+    padding: 0.75rem 0.875rem; border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+  }
+  .target-chip h4 { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .target-chip p { font-size: 11.5px; color: var(--ink-3); line-height: 1.5; }
+
+  /* INTERVIEW Q */
+  .iq-section { margin-bottom: 14px; border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; background: white; }
+  .iq-section-header {
+    padding: 0.75rem 1.1rem; display: flex; align-items: center; gap: 8px;
+    font-weight: 600; font-size: 13.5px; border-bottom: 1px solid var(--border);
+  }
+  .iq-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .iq-item { border-bottom: 1px solid var(--border); }
+  .iq-item:last-child { border-bottom: none; }
+  .iq-q {
+    padding: 0.75rem 1.1rem; cursor: pointer; display: flex; align-items: flex-start; gap: 8px;
+    transition: background 0.15s;
+  }
+  .iq-q:hover { background: var(--paper); }
+  .iq-num { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); flex-shrink: 0; padding-top: 2px; }
+  .iq-text { font-size: 13.5px; font-weight: 500; flex: 1; }
+  .iq-body { display: none; padding: 0 1.1rem 1rem 2.5rem; }
+  .iq-body.open { display: block; }
+  .hint-box {
+    background: var(--amber-bg); border-radius: var(--radius);
+    padding: 0.625rem 0.875rem; margin-bottom: 8px;
+  }
+  .hint-box .info-label { color: var(--amber); }
+  .hint-box p { font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+  .model-box {
+    background: var(--paper); border-radius: var(--radius); padding: 0.75rem 0.875rem;
+  }
+  .model-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; }
+  .model-box .info-label { color: var(--ink-3); }
+  .show-btn {
+    font-size: 11px; padding: 3px 9px; border-radius: 3px;
+    border: 1px solid var(--border-strong); background: white; cursor: pointer;
+    font-family: var(--font-mono); color: var(--ink-2); transition: background 0.15s;
+  }
+  .show-btn:hover { background: var(--paper-2); }
+  .model-answer { display: none; margin-top: 8px; font-size: 13px; color: var(--ink-2); line-height: 1.75; font-style: italic; }
+  .model-answer.visible { display: block; }
+
+  /* TUTOR */
+  .tutor-layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start; }
+  @media (max-width: 680px) { .tutor-layout { grid-template-columns: 1fr; } }
+  .chat-window {
+    background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    display: flex; flex-direction: column; height: 560px; overflow: hidden;
+  }
+  .chat-header {
+    padding: 0.875rem 1.1rem; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chat-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--ink); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); color: var(--paper); font-size: 14px;
+  }
+  .chat-name { font-weight: 600; font-size: 13px; }
+  .chat-status { font-size: 11px; color: var(--green); }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 1rem;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .msg {
+    max-width: 85%; padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-lg); font-size: 13.5px; line-height: 1.65;
+  }
+  .msg.user {
+    align-self: flex-end; background: var(--ink); color: var(--paper);
+    border-bottom-right-radius: 3px;
+  }
+  .msg.ai {
+    align-self: flex-start; background: var(--paper); color: var(--ink);
+    border-bottom-left-radius: 3px; border: 1px solid var(--border);
+  }
+  .msg.ai a { color: var(--blue); text-decoration: underline; }
+  .msg.loading { opacity: 0.5; font-style: italic; }
+  .chat-input-row {
+    padding: 0.875rem; border-top: 1px solid var(--border);
+    display: flex; gap: 8px;
+  }
+  .chat-input {
+    flex: 1; padding: 8px 12px; border-radius: var(--radius);
+    border: 1px solid var(--border-strong); font-family: var(--font-body);
+    font-size: 13.5px; background: var(--paper); color: var(--ink);
+    resize: none; height: 40px; outline: none; transition: border-color 0.15s;
+  }
+  .chat-input:focus { border-color: var(--accent); }
+  .send-btn {
+    padding: 8px 14px; border-radius: var(--radius);
+    background: var(--ink); color: var(--paper);
+    border: none; cursor: pointer; font-family: var(--font-body);
+    font-size: 13px; font-weight: 600; transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .send-btn:hover { background: var(--accent); }
+  .send-btn:disabled { opacity: 0.45; cursor: not-allowed; background: var(--ink); }
+  .quick-topics {
+    background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1rem;
+  }
+  .quick-topics h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 10px; font-weight: 700; font-family: var(--font-mono); }
+  .topic-btn {
+    display: block; width: 100%; text-align: left;
+    padding: 7px 10px; border-radius: var(--radius);
+    border: 1px solid var(--border); background: white; cursor: pointer;
+    font-family: var(--font-body); font-size: 12.5px; color: var(--ink-2);
+    margin-bottom: 5px; transition: all 0.15s;
+  }
+  .topic-btn:hover { background: var(--paper); border-color: var(--accent); color: var(--ink); }
+  .topic-btn:last-child { margin-bottom: 0; }
+
+  /* SUBMISSION */
+  .submission-intro {
+    background: var(--ink); color: var(--paper); border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; position: relative; overflow: hidden;
+  }
+  .submission-intro::after {
+    content: 'BRUTAL\nSCORING'; position: absolute; right: 1rem; top: 50%;
+    transform: translateY(-50%); font-family: var(--font-display);
+    font-size: 28px; color: rgba(200,73,10,0.2); line-height: 1; white-space: pre;
+    text-align: right; pointer-events: none;
+  }
+  .submission-intro .label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 6px; font-weight: 700; font-family: var(--font-mono); }
+  .submission-intro p { font-size: 13.5px; color: rgba(245,242,236,0.75); line-height: 1.7; }
+  .proj-select-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .proj-select-card {
+    border: 2px solid var(--border); border-radius: var(--radius-lg);
+    padding: 0.875rem 1rem; cursor: pointer; background: white;
+    transition: all 0.15s;
+  }
+  .proj-select-card:hover { border-color: var(--accent); background: var(--paper); }
+  .proj-select-card.selected { border-color: var(--accent); background: #fff5f0; }
+  .proj-select-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .proj-select-card p { font-size: 11.5px; color: var(--ink-3); }
+  .proj-select-card .sel-badge { font-family: var(--font-mono); font-size: 10px; }
+  .submission-form { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; }
+  .form-section { margin-bottom: 1.25rem; }
+  .form-section label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); margin-bottom: 6px; font-family: var(--font-mono); }
+  textarea.form-input, input.form-input {
+    width: 100%; padding: 10px 12px; border-radius: var(--radius);
+    border: 1px solid var(--border-strong); font-family: var(--font-body);
+    font-size: 13.5px; background: var(--paper); color: var(--ink);
+    outline: none; resize: vertical; transition: border-color 0.15s;
+  }
+  textarea.form-input:focus, input.form-input:focus { border-color: var(--accent); }
+  textarea.form-input { min-height: 90px; }
+  .checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  @media (max-width: 540px) { .checklist-grid { grid-template-columns: 1fr; } }
+  .check-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--paper); cursor: pointer; }
+  .check-item input { width: 14px; height: 14px; cursor: pointer; accent-color: var(--accent); }
+  .check-item span { font-size: 12.5px; color: var(--ink-2); }
+  .submit-btn {
+    width: 100%; padding: 13px; border-radius: var(--radius-lg);
+    background: var(--ink); color: var(--paper); border: none; cursor: pointer;
+    font-family: var(--font-body); font-size: 15px; font-weight: 700;
+    transition: background 0.2s; margin-top: 1rem; letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: var(--accent); }
+  .submit-btn:disabled { opacity: 0.45; cursor: not-allowed; background: var(--ink); }
+
+  /* SCORE CARD */
+  .scorecard { display: none; }
+  .scorecard.visible { display: block; }
+  .score-header {
+    display: flex; align-items: center; gap: 1.25rem; padding: 1.5rem;
+    background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    margin-bottom: 1rem;
+  }
+  .score-circle {
+    width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 26px; font-weight: 400;
+  }
+  .score-circle span { font-size: 11px; font-family: var(--font-mono); font-weight: 400; }
+  .score-circle.A { background: var(--green-bg); color: var(--green); border: 2px solid var(--green); }
+  .score-circle.B { background: var(--blue-bg); color: var(--blue); border: 2px solid var(--blue); }
+  .score-circle.C { background: var(--amber-bg); color: var(--amber); border: 2px solid var(--amber); }
+  .score-circle.D, .score-circle.F { background: var(--red-bg); color: var(--red); border: 2px solid var(--red); }
+  .score-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin-bottom: 4px; }
+  .score-sub { font-size: 13px; color: var(--ink-3); }
+  .rubric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+  @media (max-width: 540px) { .rubric-grid { grid-template-columns: 1fr; } }
+  .rubric-item {
+    background: white; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 0.75rem 0.875rem;
+  }
+  .rubric-item .rubric-cat { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 700; font-family: var(--font-mono); margin-bottom: 4px; }
+  .rubric-item .rubric-score { font-family: var(--font-display); font-size: 20px; margin-bottom: 2px; }
+  .rubric-item .rubric-comment { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+  .feedback-sections { display: flex; flex-direction: column; gap: 10px; }
+  .fb-section {
+    background: white; border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 1rem 1.1rem;
+  }
+  .fb-section h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 8px; font-family: var(--font-mono); }
+  .fb-section h4.good { color: var(--green); }
+  .fb-section h4.bad { color: var(--red); }
+  .fb-section h4.next { color: var(--blue); }
+  .fb-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .fb-list li { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; padding-left: 16px; position: relative; }
+  .fb-list li::before { position: absolute; left: 0; }
+  .fb-list.good li::before { content: '✓'; color: var(--green); }
+  .fb-list.bad li::before { content: '✗'; color: var(--red); }
+  .fb-list.next li::before { content: '→'; color: var(--blue); }
+  .reset-btn {
+    margin-top: 1rem; padding: 9px 20px; border-radius: var(--radius);
+    border: 1px solid var(--border-strong); background: white; cursor: pointer;
+    font-family: var(--font-body); font-size: 13px; color: var(--ink-2);
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { background: var(--paper); color: var(--ink); }
+
+  /* DIVIDER */
+  .section-divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+  /* SCROLLBAR */
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+
+  /* LOADING DOTS */
+  @keyframes blink { 0%,80%,100%{opacity:0} 40%{opacity:1} }
+  .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); animation: blink 1.2s infinite; margin: 0 2px; }
+  .dot:nth-child(2){ animation-delay:0.2s } .dot:nth-child(3){ animation-delay:0.4s }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem 1rem; color: var(--ink-3); font-size: 11.5px; border-top: 1px solid var(--border); margin-top: 3rem; font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Daniel<span>.</span>PE</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('curriculum')">Curriculum</button>
+    <button class="nav-tab" onclick="showPage('tutor')">AI Tutor</button>
+    <button class="nav-tab" onclick="showPage('interviews')">Interview Prep</button>
+    <button class="nav-tab" onclick="showPage('submission')">Submit Work</button>
+    <button class="nav-tab" onclick="showPage('roadmap')">12-Week Plan</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ CURRICULUM ═══════════════════════════════════════ -->
+<div id="page-curriculum" class="page active">
+  <div class="page-header">
+    <h1>PE/IB Analyst <em>Training Curriculum</em></h1>
+    <p>12 weeks · 6 modules · 11 real projects · all data publicly available from African and global companies</p>
+  </div>
+
+  <div class="assessment-banner">
+    <div class="label">Hiring Manager's Honest Assessment — Daniel Ifenna</div>
+    <p>Strong raw material. The quantitative projects (86% churn model, published ICT chapter) and ECOWAS multilateral exposure give you a differentiated story for African PE. The gap is deal mechanics — you need to build an LBO model under time pressure and explain every cell. This 12-week program closes that gap with real data and zero shortcuts.</p>
+  </div>
+
+  <div class="module-list" id="module-list"></div>
+</div>
+
+<!-- ═══════════════════════════════════════ AI TUTOR ═══════════════════════════════════════ -->
+<div id="page-tutor" class="page">
+  <div class="page-header">
+    <h1>Ask Your <em>Senior Analyst</em></h1>
+    <p>Ask any concept, get a direct answer — and a link to go deeper. Questions about accounting, valuation, LBO mechanics, African market context, or your own work.</p>
+  </div>
+
+  <div class="tutor-layout">
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="chat-avatar">P</div>
+        <div>
+          <div class="chat-name">PE Senior Analyst</div>
+          <div class="chat-status">● Online — Ask anything</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg ai">Welcome, Daniel. I'm your on-call senior analyst. Ask me anything about accounting, valuation, LBO mechanics, deal strategy, or African markets.<br><br>I'll give you a direct answer — no textbook waffle — and point you to where you can go deeper. What's on your mind?</div>
+      </div>
+      <div class="chat-input-row">
+        <textarea class="chat-input" id="chat-input" placeholder="Ask a concept, a calculation, or anything you're stuck on..." rows="1" onkeydown="handleChatKey(event)"></textarea>
+        <button class="send-btn" id="send-btn" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="quick-topics">
+        <h3>Quick Topics</h3>
+        <button class="topic-btn" onclick="quickAsk('Explain WACC and how to calculate it for a Nigerian company')">WACC for Nigerian companies</button>
+        <button class="topic-btn" onclick="quickAsk('What is the difference between EBITDA and Free Cash Flow? Why does it matter in an LBO?')">EBITDA vs Free Cash Flow</button>
+        <button class="topic-btn" onclick="quickAsk('Walk me through how an LBO works and what drives returns')">How LBO returns work</button>
+        <button class="topic-btn" onclick="quickAsk('What is EPS accretion and dilution in an M&A deal?')">M&A accretion/dilution</button>
+        <button class="topic-btn" onclick="quickAsk('Explain the difference between Enterprise Value and Equity Value with a worked example')">EV vs Equity Value</button>
+        <button class="topic-btn" onclick="quickAsk('How do I build a comparable company analysis? What multiples should I use for African companies?')">Building a comps table</button>
+        <button class="topic-btn" onclick="quickAsk('What is a terminal value in a DCF and which method should I use?')">Terminal value methods</button>
+        <button class="topic-btn" onclick="quickAsk('How do I calculate IRR and MoM multiple in an LBO? What are the rules of thumb?')">IRR &amp; MoM rules of thumb</button>
+        <button class="topic-btn" onclick="quickAsk('What are the key credit ratios I need to know for debt analysis?')">Key credit ratios</button>
+        <button class="topic-btn" onclick="quickAsk('Why is African PE different from European or US PE? What are the unique risks?')">African PE dynamics</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ INTERVIEWS ═══════════════════════════════════════ -->
+<div id="page-interviews" class="page">
+  <div class="page-header">
+    <h1>Interview <em>Preparation</em></h1>
+    <p>25 questions drawn from the IB Interview Guide 2025 and Wall Street Prep, tailored to your background and African market focus. Test yourself before revealing model answers.</p>
+  </div>
+  <div id="iq-container"></div>
+</div>
+
+<!-- ═══════════════════════════════════════ SUBMISSION ═══════════════════════════════════════ -->
+<div id="page-submission" class="page">
+  <div class="submission-intro">
+    <div class="label">Project Submission &amp; Scoring Engine</div>
+    <p>Submit your work and receive a brutal, accurate assessment — scored against the standards of an actual PE analyst hiring manager. No participation trophies. If your model has a circular reference, you'll hear about it. If your memo reads like a school essay, that'll be flagged too.</p>
+  </div>
+
+  <div id="submission-form-area">
+    <p style="font-size:13px;color:var(--ink-3);margin-bottom:1rem;font-family:var(--font-mono);">SELECT PROJECT TO SUBMIT</p>
+    <div class="proj-select-grid" id="proj-select-grid"></div>
+
+    <div class="submission-form" id="submission-form" style="display:none;">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:1.25rem;" id="sub-form-title">Submission Form</h3>
+
+      <div class="form-section">
+        <label>What did you actually build? (Describe your model/memo structure)</label>
+        <textarea class="form-input" id="sub-what-built" placeholder="e.g. Built a 3-tab Excel model: Tab 1 is the 3-statement model with linked revenue/EBITDA/FCF, Tab 2 is the debt schedule with mandatory amortization and optional sweep, Tab 3 is the returns waterfall and IRR sensitivity table..."></textarea>
+      </div>
+
+      <div class="form-section">
+        <label>Key numbers / outputs from your work</label>
+        <textarea class="form-input" id="sub-numbers" placeholder="e.g. Entry EV: NGN 432B at 6x EBITDA. Debt: NGN 216B at 18% interest = NGN 38.9B annual interest. Year 5 EBITDA: NGN 105.8B. Exit EV: NGN 635B. Exit Equity: NGN 419B. MoM: 1.94x. IRR: approx 14%..."></textarea>
+      </div>
+
+      <div class="form-section">
+        <label>What was your investment thesis / recommendation?</label>
+        <textarea class="form-input" id="sub-thesis" placeholder="e.g. The deal does not achieve a 25% IRR at 6x entry with 18% debt cost and 8% EBITDA growth. The IRR is approximately 14-16%. To hit 25%, the PE firm would need to either: (1) buy at 5x EBITDA, (2) achieve 14%+ EBITDA growth, or (3) exit at 7-8x..."></textarea>
+      </div>
+
+      <div class="form-section">
+        <label>Biggest challenge or thing you are unsure about</label>
+        <textarea class="form-input" id="sub-challenge" placeholder="e.g. I'm not sure my interest calculation is right because I used ending balance instead of beginning balance for the debt schedule. Also unsure whether to include maintenance CapEx in FCF for the amortization sweep..."></textarea>
+      </div>
+
+      <div class="form-section">
+        <label>Completed deliverables (check all that apply)</label>
+        <div class="checklist-grid" id="checklist-grid"></div>
+      </div>
+
+      <div class="form-section">
+        <label>Time spent (hours)</label>
+        <input type="number" class="form-input" id="sub-time" placeholder="e.g. 8" min="0" max="200" style="max-width:120px;">
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="submitWork()">Score My Work →</button>
+    </div>
+  </div>
+
+  <div class="scorecard" id="scorecard">
+    <div class="score-header">
+      <div class="score-circle" id="score-circle">—</div>
+      <div>
+        <div class="score-title" id="score-title">Evaluating...</div>
+        <div class="score-sub" id="score-sub"></div>
+      </div>
+    </div>
+    <div class="rubric-grid" id="rubric-grid"></div>
+    <div class="feedback-sections" id="feedback-sections"></div>
+    <button class="reset-btn" onclick="resetSubmission()">← Submit Another Project</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ ROADMAP ═══════════════════════════════════════ -->
+<div id="page-roadmap" class="page">
+  <div class="page-header">
+    <h1>12-Week <em>Sprint Plan</em></h1>
+    <p>Complete modules in order — later ones assume earlier skills. Allocate 10–15 hours per week. Use the Submit Work tab to get scored at the end of each module.</p>
+  </div>
+  <div class="roadmap-list" id="roadmap-list"></div>
+  <hr class="section-divider">
+  <p style="font-size:13px;font-weight:600;margin-bottom:10px;">Target firm categories for Daniel</p>
+  <div class="target-grid" id="target-grid"></div>
+</div>
+
+<footer>Open-eye Africa Technologies · PE/IB Training Platform · Built on IB Interview Guide 2025 &amp; Wall Street Prep RedBook · All projects use publicly available data</footer>
+
+<script>
+// ═══════════════════════ DATA ═══════════════════════
+const MODULES = [
+  { id:1, code:"M1", weeks:"Weeks 1–2", color:"#0C447C", title:"Financial Statement Mastery", sub:"The accounting foundation every PE analyst must own",
+    projects:[
+      { id:"M1-P1", title:"Dissect a Real African Bank's Financials", diff:"Foundational", type:"Hands-On Project",
+        dataset:"Access Bank PLC Annual Reports 2020–2023 (NGX Exchange / Access Bank Investor Relations)", link:"https://www.accessbankplc.com/investor-relations/financial-results",
+        scenario:"In 2023, Access Bank reported NGN 2.59 trillion in gross earnings — a 325% surge from 2020. A PE fund considering a minority stake in a Nigerian Tier-1 bank hires you as the junior analyst. Assess whether the growth is real or accounting noise.",
+        tasks:["Download Access Bank's 2021–2023 Annual Reports from their IR page","Build a 3-year Income Statement: Revenue → Net Interest Income → PBT → PAT","Reconstruct the Balance Sheet: Total Assets, Loan Book, NPL ratio, Tier-1 Capital, LCR","Build the Cash Flow Statement: reconcile PAT to Operating Cash Flow; flag non-cash items","Compute: NIM, Cost-to-Income Ratio, Return on Equity, Return on Assets","Write a 1-page memo: 'Is Access Bank's earnings growth sustainable? What risks would a PE investor face?'"],
+        learning:"3-statement linkages; banking-specific metrics; IFRS 9 credit loss provisioning", deliverable:"Excel model + 1-page investment memo",
+        checklist:["Built Income Statement (3 years)","Built Balance Sheet (3 years)","Built Cash Flow Statement","Calculated NIM, ROE, ROA, Cost-to-Income","Wrote 1-page investment memo"] },
+      { id:"M1-P2", title:"3-Statement Integrated Model — Dangote Cement", diff:"Intermediate", type:"Modeling Project",
+        dataset:"Dangote Cement PLC Annual Reports 2019–2023 (NGX Exchange / Dangote Cement IR)", link:"https://www.dangotecement.com/investor-relations",
+        scenario:"An infrastructure PE fund wants to model what happens if Nigerian revenues contract 15% due to FX headwinds while Pan-African revenues grow 20%. Build a 3-statement integrated model across three scenarios.",
+        tasks:["Build a full integrated 3-statement model for 2019–2023","Forecast 2024–2026: Base, Bull (FX recovery), Bear (continued naira devaluation)","Model the working capital cycle: DSO, DPO, Inventory Days","Calculate EBITDA, Free Cash Flow, Net Debt, and Leverage Ratio across all scenarios","Quantify what % of earnings are FX-exposed and estimate the naira devaluation impact","Present your 2026 EPS estimate and justify it in a 5-minute mock pitch"],
+        learning:"3-statement integration; scenario modeling; working capital; FX sensitivity in African markets", deliverable:"Full Excel model with scenarios + 5-slide summary",
+        checklist:["Built historical 3-statement model (2019–2023)","Forecast 3 scenarios (Base/Bull/Bear)","Modelled working capital cycle","Computed FCF and Net Debt","Quantified FX exposure","5-slide summary prepared"] }
+    ]},
+  { id:2, code:"M2", weeks:"Weeks 3–4", color:"#085041", title:"Comparable Companies & Precedent Transactions", sub:"Trading comps and deal comps the Wall Street way",
+    projects:[
+      { id:"M2-P1", title:"Pan-African Telco Comps Table", diff:"Intermediate", type:"Valuation Project",
+        dataset:"MTN Group, Airtel Africa, Safaricom, Telkom SA — all listed on JSE/NSE/LSE (public filings)", link:"https://www.mtngroup.com/investor-centre",
+        scenario:"A sovereign wealth fund is exploring a stake in a mid-cap West African telco. Build a comparable company analysis using Africa's listed telcos to anchor an offer range for the target.",
+        tasks:["Collect LTM financials for MTN Group, Airtel Africa, Safaricom, Telkom SA","Build the comps table: Revenue, EBITDA, EBIT, Net Income, EV, Market Cap","Calculate EV/Revenue, EV/EBITDA, EV/EBIT, P/E, P/BV for each company","Compute median and 25th/75th percentile for each multiple","Apply median multiples to a hypothetical target (Revenue: $180M, EBITDA: $54M)","Write a paragraph: WHY African telco multiples differ from European telco multiples"],
+        learning:"EV vs. equity value; spreading comps; median vs. mean; Africa-specific valuation discounts", deliverable:"Excel comps table + 1-page valuation bridge",
+        checklist:["Collected LTM financials for 4 companies","Built full comps table with all multiples","Computed medians and quartiles","Applied multiples to hypothetical target","Wrote Africa vs. Europe multiple explanation"] },
+      { id:"M2-P2", title:"Precedent Transactions — African Fintech M&A", diff:"Advanced", type:"Research + Valuation",
+        dataset:"Real deals: Stripe/Paystack ($200M, 2020), Network International/DPO Group ($288M, 2021), MFS Africa/GTP ($34M, 2022)", link:"https://techcabal.com/category/funding",
+        scenario:"You are advising a Nigerian fintech (Revenue: $40M, EBITDA: $8M, 3-year CAGR: 45%) on a potential sale. Build a precedent transactions table and generate a valuation range.",
+        tasks:["Research and document the 3 listed real transactions: date, acquirer, target, deal value, Revenue multiple, EBITDA multiple","Add 2–3 more African fintech/payments transactions from TechCabal or Crunchbase","Build the precedent transactions table with all deal metrics","Apply transaction multiples to the hypothetical target to generate a valuation range","Write a 'Control Premium' note explaining why transaction multiples exceed trading comps","Draft a 1-paragraph 'Board Recommendation': sell now or wait?"],
+        learning:"Transaction multiples vs. trading comps; control premium; African M&A market dynamics", deliverable:"Precedent transactions table + board recommendation memo",
+        checklist:["Documented 5+ real African fintech transactions","Built precedent transactions table","Applied multiples to hypothetical target","Wrote control premium explanation","Drafted board recommendation"] }
+    ]},
+  { id:3, code:"M3", weeks:"Weeks 5–6", color:"#3C3489", title:"DCF Analysis", sub:"Terminal value, WACC, and why DCFs lie if you let them",
+    projects:[
+      { id:"M3-P1", title:"5-Year DCF Model — Safaricom PLC (NSE: SCOM)", diff:"Advanced", type:"Full Valuation Model",
+        dataset:"Safaricom Annual Reports 2021–2023 + M-Pesa segment data (NSE filings, publicly available)", link:"https://www.safaricom.co.ke/investor-relations",
+        scenario:"Safaricom reported KES 314 billion in revenue in FY2023, with M-Pesa contributing 39%. A London-based PE fund wants a 5-year DCF to assess whether the market cap (~KES 560B in late 2023) is justified. You are the analyst.",
+        tasks:["Project Free Cash Flow for FY2024–FY2028: Revenue split (voice/data/M-Pesa), EBITDA margin, D&A, CapEx, Working Capital","Calculate WACC: Kenya 10-year bond (~14% in 2023) as risk-free rate; ERP 6–8%; beta ~0.8","Calculate Terminal Value using Gordon Growth Model; cross-check with EV/EBITDA exit multiple","Build a sensitivity table: WACC (12%–18%) vs. Terminal Growth Rate (2%–6%)","Calculate implied share price and compare to NSE market price","Write a 1-page 'DCF Pitfalls' note: where does your model break down?"],
+        learning:"WACC for African markets (high risk-free rate); terminal value mechanics; sensitivity analysis", deliverable:"Full Excel DCF + sensitivity table + 1-page limitation note",
+        checklist:["Projected 5-year FCF (voice/data/M-Pesa split)","Calculated WACC using Kenyan risk-free rate","Calculated Terminal Value (Gordon Growth + exit multiple cross-check)","Built 2D sensitivity table (WACC vs. growth rate)","Compared implied price to market","Wrote DCF pitfalls note"] }
+    ]},
+  { id:4, code:"M4", weeks:"Weeks 7–9", color:"#633806", title:"Leveraged Buyout (LBO) Modeling", sub:"The PE interview centerpiece — learn it cold",
+    projects:[
+      { id:"M4-P1", title:"Paper LBO — Flour Mills of Nigeria (NGX: FLOURMILL)", diff:"Intermediate", type:"Paper LBO",
+        dataset:"FMN publicly available financials: Revenue NGN 1.2T, EBITDA ~NGN 72B (FY2023), NGX-listed", link:"https://www.flourmillsnigeria.com/investor-relations",
+        scenario:"A PE fund is considering a take-private of Flour Mills of Nigeria at 6x EBITDA using 50% debt at 18% interest rate. Determine if a 25% IRR is achievable over 5 years. Complete this in under 10 minutes.",
+        tasks:["Calculate Purchase Enterprise Value: 6x × NGN 72B EBITDA","Build Sources & Uses: 50% Debt / 50% Equity split","Calculate annual interest expense at 18% on the debt","Assume 8% EBITDA growth per year — project EBITDA for Years 1–5","Assume 20% annual mandatory debt repayment from free cash flow","Exit at 6x EBITDA in Year 5: calculate Exit EV, Exit Equity Value","Calculate MoM multiple and IRR (rule of thumb: 3x in 5 years ≈ 25% IRR)","Identify 2 levers to boost IRR from 25% to 30%"],
+        learning:"Paper LBO mechanics; mental math shortcuts; IRR vs. MoM trade-off", deliverable:"Paper LBO calculations + 2-minute verbal explanation",
+        checklist:["Calculated Purchase EV","Built Sources & Uses","Projected EBITDA (Years 1–5)","Calculated Exit EV and Exit Equity","Computed MoM and IRR","Identified 2 IRR-boosting levers"] },
+      { id:"M4-P2", title:"Full LBO Model — Helios Towers PLC (LSE: HTWS)", diff:"Expert", type:"Full LBO Model",
+        dataset:"Helios Towers Annual Reports 2021–2023 (LSE-listed, public IR page) — EBITDA $235M FY2023, growing ~15%/year", link:"https://www.heliostowers.com/investors",
+        scenario:"A global infrastructure PE fund considers a take-private of Helios Towers at 12x EV/EBITDA. With EBITDA of $235M growing ~15%/year, determine if a 20% IRR is achievable over 5 years.",
+        tasks:["Build Sources & Uses: 55% debt (Senior TL at 8% + HY Notes at 11%), 45% equity","Project Income Statement through EBITDA, Interest, Tax, Net Income for Years 1–5","Build the Debt Schedule: 5% mandatory amortization on Term Loan, optional FCF sweep","Calculate FCF = EBITDA − Interest − Taxes − CapEx (maintenance ~$80M/year)","Model 3 exit scenarios: Year 3 (11x), Year 5 (12x), Year 7 (10x)","Build IRR and MoM sensitivity table: Entry Multiple (10x–14x) vs. Exit Multiple (9x–14x)","Write a 1-page Investment Thesis: 3 reasons to do the deal, 3 key risks"],
+        learning:"Full LBO model; debt schedule mechanics; infrastructure PE thesis in Africa", deliverable:"Full Excel LBO model + investment thesis memo",
+        checklist:["Built Sources & Uses with two debt tranches","Projected full Income Statement (Years 1–5)","Built Debt Schedule (mandatory + optional repayment)","Calculated FCF and debt paydown","Modelled 3 exit scenarios","Built IRR/MoM sensitivity table","Wrote investment thesis memo"] }
+    ]},
+  { id:5, code:"M5", weeks:"Weeks 10–11", color:"#3B6D11", title:"Merger Model (M&A Accretion/Dilution)", sub:"Will the deal make or destroy EPS?",
+    projects:[
+      { id:"M5-P1", title:"M&A Model — Nigerian Bank Merger Scenario", diff:"Advanced", type:"Merger Model",
+        dataset:"GTCo (Guaranty Trust Holding) + Stanbic IBTC — both NGX-listed with public annual reports", link:"https://www.gtcoplc.com/investor-relations",
+        scenario:"Model GTCo acquiring Stanbic IBTC in an all-stock deal at a 25% premium. Determine if the deal is EPS accretive or dilutive in Year 1 and Year 3.",
+        tasks:["Collect Stanbic IBTC's share price, shares outstanding, EPS, and net income","Calculate the acquisition price: current market cap × 1.25 premium","Determine new shares issued by GTCo using the exchange ratio","Estimate annual synergies: 10% cost overlap elimination on combined cost base","Build the pro-forma combined Income Statement through PAT","Calculate pro-forma EPS: Combined Net Income ÷ New Shares Outstanding","Determine accretion/dilution vs. standalone GTCo EPS","Sensitize: at what premium does the deal flip from accretive to dilutive?"],
+        learning:"EPS accretion/dilution; purchase price allocation; synergies modeling; African bank M&A", deliverable:"Excel merger model + 1-page deal evaluation",
+        checklist:["Collected both companies' financials","Calculated acquisition price and new shares issued","Estimated cost synergies","Built pro-forma combined Income Statement","Calculated accretion/dilution","Found the break-even premium"] }
+    ]},
+  { id:6, code:"M6", weeks:"Week 12", color:"#712B13", title:"Credit Analysis & Leveraged Finance", sub:"Debt structuring, covenant testing, and downside protection",
+    projects:[
+      { id:"M6-P1", title:"Credit Memo — MTN Nigeria $750M Eurobond (2021)", diff:"Advanced", type:"Credit Analysis",
+        dataset:"MTN Nigeria's $750M Eurobond prospectus (SEC Nigeria and MTN IR); MTN Nigeria annual reports", link:"https://www.mtn.com/investor-relations",
+        scenario:"MTN Nigeria issued $750M in Eurobonds at 6.5% coupon. A credit fund asks you to write a 2-page credit memo assessing whether to buy the bond at current secondary market prices.",
+        tasks:["Extract key credit metrics: Net Debt/EBITDA, EBITDA/Interest, FCF Yield","Map the covenant package: what triggers a breach?","Stress-test: what happens if EBITDA drops 20% due to FX or regulatory headwinds?","Research Nigerian country risk: FX reserves, current account balance, CBN policies","Compare MTN Nigeria's credit metrics to the bond's yield — is 6.5% adequate?","Write the 2-page credit memo: Summary, Financial Profile, Key Risks, Recommendation"],
+        learning:"Credit ratios; covenant analysis; country risk overlay; African bond markets", deliverable:"2-page credit memo (Word/PDF)",
+        checklist:["Extracted all key credit metrics","Mapped covenant package","Stress-tested coverage ratios at -20% EBITDA","Researched Nigerian country risk","Wrote full 2-page credit memo with recommendation"] }
+    ]}
+];
+
+const IQ_DATA = [
+  { cat:"Walk Me Through Your Story", color:"#0C447C", qs:[
+    { q:"Walk me through your resume.", hint:"Use: Beginning → Finance Spark → Growing Interest → Why You're Here. For Daniel: Covenant IR background → quantitative projects → ECOWAS → PE/development finance focus in African markets.", model:"Begin at Covenant University where I studied International Relations with a heavy quantitative focus — GPA 4.22. My interest in finance crystallized when I built a real estate valuation model spanning Lagos, Nairobi, and three other African cities — I realized I could turn data into capital allocation decisions. At ECOWAS I managed vendor due diligence and payment cycles for a 16-nation institution, which taught me how multilateral capital moves at scale. Since then I've built a churn prediction model at 86% accuracy and co-authored a published chapter on Africa's digital economy. I'm here because I want to deploy these quantitative skills inside a PE or development finance firm focused on African markets — where I believe the analytical edge is largest." },
+    { q:"Why private equity and not investment banking?", hint:"PE = ownership mentality, operational involvement, longer hold. Be specific about what draws you to the post-close phase versus execution.", model:"Investment banking is where transactions are structured; PE is where they're lived. I'm more drawn to the phase after the deal closes — understanding what drives EBITDA growth, sitting on a company's board through a macro downturn. My data analytics background gives me a toolset more useful in the PE holding period than in an IB deal room." }
+  ]},
+  { cat:"Technical — Accounting & Valuation", color:"#085041", qs:[
+    { q:"Walk me through the three financial statements and how they connect.", hint:"Net Income → retained earnings on B/S AND top line of CFS. Ending cash on CFS = Cash on Balance Sheet. Any change cascades through all three.", model:"The Income Statement shows revenue, expenses, ending with Net Income — the profitability over a period. The Balance Sheet shows what the company owns and owes at a point in time. The Cash Flow Statement bridges them: it starts with Net Income, strips out non-cash items like D&A, adjusts for working capital changes, and shows investing and financing flows. Ending cash on the CFS must equal Cash on the Balance Sheet. Change any single assumption and it cascades through all three." },
+    { q:"If EBITDA is $50M and EV/EBITDA comps trade at 8x, what is the EV? Equity value if net debt is $100M?", hint:"Pure arithmetic — EV = 50 × 8 = $400M. Equity = EV − Net Debt = $400M − $100M = $300M. Know the bridge cold.", model:"EV = $50M × 8 = $400M. Equity Value = $400M − $100M net debt = $300M. If there were also preferred stock of $20M and minority interest of $10M, equity value would be $270M. This EV-to-equity bridge is in virtually every model you'll build." },
+    { q:"If EBITDA is $100M but the company has no cash, what explains that?", hint:"EBITDA ≠ cash. Think: heavy CapEx, working capital build, high interest payments, taxes, one-time items.", model:"Several things: CapEx could be consuming all the cash — EBITDA ignores capital expenditures. Working capital could be expanding, meaning the company is funding receivables or inventory growth. Or high interest payments from the debt load consume cash but don't reduce EBITDA. EBITDA is a useful proxy for core operating generation but FCF is the real thing." }
+  ]},
+  { cat:"Technical — DCF", color:"#3C3489", qs:[
+    { q:"Walk me through a DCF.", hint:"Project FCF → Discount at WACC → Add terminal value → Subtract net debt → Equity value → Implied share price.", model:"Project the company's Unlevered Free Cash Flow for 5–10 years: EBIT × (1 − tax rate) + D&A − CapEx − working capital changes. Discount each year's FCF at WACC. At the end of the projection period, calculate Terminal Value using Gordon Growth (FCF × (1+g) ÷ (WACC−g)) or an exit multiple. Sum the PV of FCFs and PV of Terminal Value to get Enterprise Value. Subtract net debt to get Equity Value; divide by shares outstanding for implied share price." },
+    { q:"What risk-free rate would you use in a WACC for a Nigerian company?", hint:"Use the local FGN 10-year bond yield (~15–17% in 2024). Currency matching is key — not the US 10-year.", model:"For a Nigerian company with naira-denominated cash flows, I'd use the Federal Government of Nigeria 10-year bond yield — around 15–17% in 2024. The principle is currency matching: your risk-free rate and your cash flows must be in the same currency. If the PE fund's returns are measured in USD, I'd either re-denominate flows to USD and use the US 10-year, or apply a country risk premium on top of the US risk-free rate." },
+    { q:"What happens to DCF value if the terminal growth rate increases from 3% to 5%?", hint:"Denominator in Gordon Growth compresses dramatically — TV can be 60–80% of total DCF value. This is massive.", model:"The value increases substantially. Terminal Value = FCF × (1+g) ÷ (WACC−g). If WACC is 12%, the denominator compresses from 9% to 7% — roughly a 28% increase in terminal value. Since TV often represents 60–80% of total DCF value, this is a massive swing. Which is exactly why I always sensitize WACC versus g in a 2D table and treat the terminal growth rate as the most scrutinized assumption." }
+  ]},
+  { cat:"Technical — LBO", color:"#633806", qs:[
+    { q:"Walk me through a basic LBO model.", hint:"5 steps: Assumptions → Sources & Uses → Project IS + FCF → Debt schedule → Exit and IRR. Know this cold.", model:"Step 1: set entry assumptions — EBITDA purchase multiple, debt/equity split, interest rate, growth and margin assumptions. Step 2: Sources and Uses — Sources are debt tranches and equity contribution; Uses are purchase price plus fees. Step 3: project the Income Statement through Net Income and then FCF. Step 4: debt schedule — mandatory amortization and optional FCF sweeps. Step 5: at the exit year, apply an exit EBITDA multiple to get exit EV, subtract remaining debt, calculate equity proceeds, and solve for IRR." },
+    { q:"What is an ideal LBO candidate?", hint:"Stable FCF, low CapEx, pricing power, fragmented industry for bolt-ons, strong management, asset collateral, clear exit path.", model:"Stable and predictable cash flows — you need visibility to service debt. Modest CapEx so most EBITDA converts to FCF. Pricing power for organic EBITDA growth. A fragmented industry for bolt-on acquisitions. Strong management you can retain post-close. Tangible assets for debt collateral. And a realistic exit path. In Africa specifically, I'd add: dollar-denominated or dollar-linked revenues where possible, to reduce FX risk on debt servicing." },
+    { q:"How would you boost IRR from 20% to 25% in an LBO?", hint:"Three levers: multiple expansion (buy low, sell high), EBITDA growth (revenue or margin), accelerated debt paydown.", model:"Three main levers. First, multiple expansion: negotiate a lower entry multiple or achieve a higher exit multiple through operational improvements — every turn of EBITDA multiple at exit is massive on a large deal. Second, EBITDA growth: accelerate revenue or cut costs to expand margins — every additional dollar of EBITDA at a 10x exit multiple is worth $10 of value. Third, accelerate debt paydown: reduce CapEx or improve working capital to generate FCF earlier. Best deals pull all three levers simultaneously." },
+    { q:"A company has $100M EBITDA, bought at 8x, 50% debt at 10%, 0% growth, exit at 8x in Year 5. Approximate IRR?", hint:"Entry EV $800M, Equity $400M. After interest/debt paydown, Exit Equity ~$580–600M. MoM ~1.5x in 5 years ≈ 9% IRR. Deal doesn't work.", model:"Entry EV = $800M. Debt = $400M at 10% → $40M/year interest. EBITDA stays $100M. After $40M interest and ~20% taxes, net cash ≈ $48M. With 10% annual amortization, remaining debt after 5 years ≈ $200M. Exit EV = 8x × $100M = $800M. Exit equity = $600M. MoM = $600M ÷ $400M = 1.5x in 5 years — approximately a 9% IRR. Far below the 20–25% PE hurdle. The deal needs EBITDA growth to work." }
+  ]},
+  { cat:"Africa Market Knowledge", color:"#3B6D11", qs:[
+    { q:"Walk me through a real African deal you followed closely.", hint:"Use real deals: Stripe/Paystack, Network International/DPO, KKR/AIIM, Helios tower sales. Know: size, rationale, multiples, your honest opinion.", model:"I followed Network International's acquisition of DPO Group in 2021 for $288M. DPO was a pan-African payment gateway across 20+ markets. Network paid approximately 7x revenue — expensive for a profitability-negative business — but the strategic rationale was access to African merchant acquiring they couldn't build organically at that speed. My view: the price was aggressive, but DPO's multi-currency integration was genuinely hard to replicate. The risk was regulatory complexity across 20 jurisdictions. I would have pushed for a larger earnout tied to merchant volume milestones." },
+    { q:"Why is EBITDA a less reliable metric in African markets?", hint:"FX translation losses, inflation distortions, above-average CapEx intensity in infrastructure-heavy businesses, quality of earnings differences.", model:"Several reasons. First, FX: a Nigerian company may show 40% EBITDA growth but if the naira devalued 50%, dollar EBITDA actually shrank — always need constant-currency EBITDA. Second, inflation: in high-inflation environments, EBITDA margins can be illusory because revenue re-prices faster than costs. Third, CapEx intensity: African infrastructure businesses often have above-average CapEx that EBITDA ignores — FCF yield is more informative. Fourth, quality of earnings: revenue recognition is harder to verify in markets with weaker audit cultures." }
+  ]},
+  { cat:"Fit & Behavioral", color:"#712B13", qs:[
+    { q:"Tell me about a time you worked with incomplete data and still had to deliver.", hint:"Use ECOWAS or the ICT adoption project. Show structured thinking: state assumptions clearly, identify key variable, make a provisional call with risk mitigation.", model:"At ECOWAS, we had to evaluate a vendor for a high-value technology contract but their financials from their home country couldn't be directly audited. Rather than stalling, I built a proxy scorecard using publicly available data — client references, project completion rates from public tenders, and partial financial disclosures. I flagged the data gap explicitly in my memo and structured the contract with milestone-based payments rather than upfront disbursement. The contract was awarded and delivered on schedule." },
+    { q:"What is your biggest weakness as a PE/IB candidate?", hint:"Real weakness: limited live deal experience. Frame with awareness + specific corrective action already taken. Not a fake weakness.", model:"My biggest gap is direct deal experience — I haven't sat in an investment committee or advised on a live transaction. I'm addressing this systematically: building valuation models on real African companies, following African M&A through TechCabal and AFC reports, preparing CFA Level I. I know the first 6 months at a firm will have a steep learning curve and I'm comfortable with that — I prefer environments where the gap is visible and closeable." }
+  ]}
+];
+
+const ROADMAP = [
+  { weeks:"Wks 1–2", color:"#0C447C", title:"M1: Financial Statements", focus:"Build the 3-statement muscle. Everything else depends on this.", actions:["Access Bank financial statement dissection","Dangote Cement 3-statement integrated model","Read IB Guide: Accounting Concepts + Calculations (pp. 50–70)","Practice: explain all 3 financial statements out loud in under 90 seconds"] },
+  { weeks:"Wks 3–4", color:"#085041", title:"M2: Comps & Precedents", focus:"Valuation anchored in real market data, not assumptions.", actions:["Pan-African Telco comps table (MTN, Airtel Africa, Safaricom)","African fintech precedent transactions analysis","Read IB Guide: Valuation Methodologies + Metrics (pp. 81–94)","Practice: 'Walk me through a comps analysis' in 2 minutes flat"] },
+  { weeks:"Wks 5–6", color:"#3C3489", title:"M3: DCF", focus:"The intellectual heart of valuation — master WACC for frontier markets.", actions:["Safaricom 5-year DCF with full sensitivity table","Understand why African WACC inputs differ from European ones","Read IB Guide: DCF – Assumptions + Discount Rate (pp. 94–107)","Practice: build a simple DCF from scratch in under 30 minutes"] },
+  { weeks:"Wks 7–9", color:"#633806", title:"M4: LBO Modeling (3 weeks)", focus:"The PE interview centerpiece. 3 weeks because it's the hardest.", actions:["Week 7: Flour Mills paper LBO — time yourself at 10 minutes","Week 8: Start Helios Towers full LBO (Sources & Uses + IS)","Week 9: Complete Helios debt schedule, exit, IRR, investment thesis","Practice: answer all LBO questions in Interview Prep without notes"] },
+  { weeks:"Wks 10–11", color:"#3B6D11", title:"M5: Merger Model", focus:"M&A accretion/dilution — essential for IB and PE roles.", actions:["Build the Nigerian bank merger model (GTCo + Stanbic)","Find the premium at which accretion flips to dilution","Read IB Guide: Merger Models – Concepts + Calculations (pp. 107–128)","Memorize 1 real African M&A deal to discuss in interviews"] },
+  { weeks:"Wk 12", color:"#712B13", title:"M6: Credit + Final Prep", focus:"Round out the technical picture and sharpen your story.", actions:["MTN Nigeria Eurobond credit memo","Record a 3-minute 'Walk me through your resume' — critique it","Run all interview questions without looking at answers","Build target firm list: 1 Pan-African PE, 1 DFI, 1 global PE with Africa"] }
+];
+
+const TARGETS = [
+  { cat:"Pan-African PE", ex:"Helios Investment Partners, ACA, ECP Africa, Adiwale Fund", c:"#0C447C", b:"#E6EEF8" },
+  { cat:"Development Finance", ex:"IFC, AfDB, BII, Proparco, AfricInvest", c:"#085041", b:"#E8F5EC" },
+  { cat:"Global PE + Africa", ex:"KKR Africa, Actis, Amethis", c:"#3C3489", b:"#EEEDFE" },
+  { cat:"IB / Advisory", ex:"Renaissance Capital, Stanbic IBTC, Chapel Hill Denham", c:"#3B6D11", b:"#EAF3DE" }
+];
+
+// ═══════════════════════ RENDER ═══════════════════════
+function renderCurriculum() {
+  const container = document.getElementById('module-list');
+  MODULES.forEach(mod => {
+    const card = document.createElement('div');
+    card.className = 'module-card';
+    card.innerHTML = `
+      <div class="module-header" onclick="toggleModule(${mod.id})">
+        <div class="module-dot" style="background:${mod.color}"></div>
+        <div class="module-meta">
+          <div class="module-code">${mod.code} · ${mod.weeks}</div>
+          <div class="module-title">${mod.title}</div>
+          <div class="module-sub">${mod.sub}</div>
+        </div>
+        <div class="module-toggle" id="mt-${mod.id}">⌄</div>
+      </div>
+      <div class="module-body" id="mb-${mod.id}">
+        ${mod.projects.map(p => renderProject(p)).join('')}
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function renderProject(p) {
+  const diffClass = { Foundational:'badge-found', Intermediate:'badge-int', Advanced:'badge-adv', Expert:'badge-exp' }[p.diff] || 'badge-type';
+  return `
+    <div class="project-item">
+      <div class="project-header" onclick="toggleProject('${p.id}')">
+        <div class="proj-meta">
+          <div class="proj-badges">
+            <span class="badge ${diffClass}">${p.diff}</span>
+            <span class="badge badge-type">${p.type}</span>
+          </div>
+          <div class="proj-title">${p.title}</div>
+        </div>
+        <div style="color:var(--ink-3);flex-shrink:0;font-size:16px;margin-top:2px;" id="pt-${p.id}">⌄</div>
+      </div>
+      <div class="project-body" id="pb-${p.id}">
+        <div class="info-block dataset">
+          <div class="info-label">Real Dataset</div>
+          <p>${p.dataset} — <a href="${p.link}" target="_blank" style="color:var(--blue);">IR page ↗</a></p>
+        </div>
+        <div class="info-block scenario">
+          <div class="info-label">The Brief</div>
+          <p>${p.scenario}</p>
+        </div>
+        <div class="task-label">Your Tasks</div>
+        <ol class="tasks">${p.tasks.map(t=>`<li>${t}</li>`).join('')}</ol>
+        <div class="deliverable-row">
+          <div class="deliv-chip learning"><strong>Key Learning</strong>${p.learning}</div>
+          <div class="deliv-chip output"><strong>Deliverable</strong>${p.deliverable}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderInterviews() {
+  const container = document.getElementById('iq-container');
+  IQ_DATA.forEach((section, si) => {
+    const div = document.createElement('div');
+    div.className = 'iq-section';
+    div.innerHTML = `
+      <div class="iq-section-header">
+        <div class="iq-dot" style="background:${section.color}"></div>
+        ${section.cat}
+      </div>
+      ${section.qs.map((q, qi) => `
+        <div class="iq-item">
+          <div class="iq-q" onclick="toggleIQ('iq-${si}-${qi}')">
+            <span class="iq-num">Q${qi+1}</span>
+            <span class="iq-text">${q.q}</span>
+            <span style="color:var(--ink-3);font-size:16px;flex-shrink:0;" id="iqt-${si}-${qi}">⌄</span>
+          </div>
+          <div class="iq-body" id="iq-${si}-${qi}">
+            <div class="hint-box"><div class="info-label">What they're testing</div><p>${q.hint}</p></div>
+            <div class="model-box">
+              <div class="model-box-header">
+                <div class="info-label">Model answer</div>
+                <button class="show-btn" onclick="toggleModel('ma-${si}-${qi}',this)">Show</button>
+              </div>
+              <div class="model-answer" id="ma-${si}-${qi}">"${q.model}"</div>
+            </div>
+          </div>
+        </div>`).join('')}`;
+    container.appendChild(div);
+  });
+}
+
+function renderRoadmap() {
+  const list = document.getElementById('roadmap-list');
+  ROADMAP.forEach(w => {
+    const item = document.createElement('div');
+    item.className = 'roadmap-item';
+    item.innerHTML = `
+      <div class="week-label">${w.weeks}</div>
+      <div class="roadmap-dot" style="background:${w.color}"></div>
+      <div class="roadmap-card">
+        <h3 style="color:${w.color}">${w.title}</h3>
+        <div class="focus">${w.focus}</div>
+        <ul>${w.actions.map(a=>`<li>${a}</li>`).join('')}</ul>
+      </div>`;
+    list.appendChild(item);
+  });
+  const grid = document.getElementById('target-grid');
+  TARGETS.forEach(t => {
+    const chip = document.createElement('div');
+    chip.className = 'target-chip';
+    chip.style.background = t.b;
+    chip.style.borderColor = t.c + '33';
+    chip.innerHTML = `<h4 style="color:${t.c}">${t.cat}</h4><p>${t.ex}</p>`;
+    grid.appendChild(chip);
+  });
+}
+
+function renderSubmissionGrid() {
+  const grid = document.getElementById('proj-select-grid');
+  MODULES.forEach(mod => {
+    mod.projects.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'proj-select-card';
+      card.dataset.projId = p.id;
+      const diffClass = { Foundational:'badge-found', Intermediate:'badge-int', Advanced:'badge-adv', Expert:'badge-exp' }[p.diff] || 'badge-type';
+      card.innerHTML = `
+        <div class="proj-badges" style="margin-bottom:5px;">
+          <span class="badge ${diffClass} sel-badge">${p.diff}</span>
+          <span style="font-size:10.5px;color:var(--ink-3);font-family:var(--font-mono);">${mod.code}</span>
+        </div>
+        <h4>${p.title}</h4>
+        <p>${p.type}</p>`;
+      card.onclick = () => selectProject(p.id, card);
+      grid.appendChild(card);
+    });
+  });
+}
+
+let selectedProj = null;
+function selectProject(projId, cardEl) {
+  document.querySelectorAll('.proj-select-card').forEach(c => c.classList.remove('selected'));
+  cardEl.classList.add('selected');
+  selectedProj = projId;
+  document.getElementById('submission-form').style.display = 'block';
+  const proj = MODULES.flatMap(m=>m.projects).find(p=>p.id===projId);
+  document.getElementById('sub-form-title').textContent = `Submitting: ${proj.title}`;
+  const cl = document.getElementById('checklist-grid');
+  cl.innerHTML = proj.checklist.map((item,i)=>`
+    <label class="check-item">
+      <input type="checkbox" id="chk-${i}">
+      <span>${item}</span>
+    </label>`).join('');
+  document.getElementById('scorecard').classList.remove('visible');
+  ['sub-what-built','sub-numbers','sub-thesis','sub-challenge'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('sub-time').value='';
+  document.getElementById('submit-btn').disabled = false;
+}
+
+// ═══════════════════════ TOGGLES ═══════════════════════
+function toggleModule(id) {
+  const body = document.getElementById(`mb-${id}`);
+  const toggle = document.getElementById(`mt-${id}`);
+  const open = body.classList.toggle('open');
+  toggle.style.transform = open ? 'rotate(180deg)' : '';
+}
+function toggleProject(id) {
+  const body = document.getElementById(`pb-${id}`);
+  const toggle = document.getElementById(`pt-${id}`);
+  const open = body.classList.toggle('open');
+  toggle.style.transform = open ? 'rotate(180deg)' : '';
+}
+function toggleIQ(id) {
+  const body = document.getElementById(id);
+  const parts = id.split('-');
+  const toggle = document.getElementById(`iqt-${parts[1]}-${parts[2]}`);
+  const open = body.classList.toggle('open');
+  toggle.style.transform = open ? 'rotate(180deg)' : '';
+}
+function toggleModel(id, btn) {
+  const el = document.getElementById(id);
+  const visible = el.classList.toggle('visible');
+  btn.textContent = visible ? 'Hide' : 'Show';
+}
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`page-${name}`).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ═══════════════════════ AI TUTOR ═══════════════════════
+const SYSTEM_TUTOR = `You are a brutally direct senior PE analyst at a top-tier African-focused private equity fund. You are tutoring Daniel Ifenna — a junior analyst candidate transitioning from data analytics into PE/IB. Daniel has a strong quantitative background (SQL, R, Python, Power BI), a degree in International Relations from Covenant University (GPA 4.22/5.0), and experience as a Procurement & Contract Analyst at ECOWAS Commission. He has done analytical projects including a pan-African real estate valuation model and a customer churn prediction model (86% accuracy). He is preparing for CFA Level I and targeting roles in PE, development finance, and IB in African markets.
+
+Your job:
+1. Answer any finance/PE/IB/accounting question DIRECTLY and CLEARLY — no waffle, no filler
+2. Always include a concrete example or calculation where relevant
+3. If relevant, mention 1-2 specific FREE online resources where Daniel can go deeper (e.g. Investopedia, Breaking Into Wall Street free content, CFI, specific YouTube channels, company IR pages for African companies, etc.) — use real URLs when you know them
+4. Keep answers under 300 words unless a calculation genuinely requires more
+5. If Daniel makes a mistake in his question or seems confused, correct him immediately and kindly
+6. Connect concepts to African market context whenever relevant
+7. Never give a non-answer — always take a position
+
+Format responses clearly. Use short paragraphs. If there's a formula, write it explicitly. If there's a rule of thumb, state it.`;
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  appendMsg(msg, 'user');
+  input.value = '';
+  input.style.height = '40px';
+  const btn = document.getElementById('send-btn');
+  btn.disabled = true;
+  const loadingEl = appendMsg('<span class="dot"></span><span class="dot"></span><span class="dot"></span>', 'ai loading');
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM_TUTOR,
+        messages: getChatHistory().concat([{ role:'user', content: msg }])
+      })
+    });
+    const data = await res.json();
+    loadingEl.remove();
+    const reply = data.content?.[0]?.text || 'Something went wrong. Please try again.';
+    appendMsg(reply, 'ai');
+    chatHistory.push({ role:'user', content: msg });
+    chatHistory.push({ role:'assistant', content: reply });
+  } catch(e) {
+    loadingEl.remove();
+    appendMsg('Network error. Please check your connection and try again.', 'ai');
+  }
+  btn.disabled = false;
+}
+
+let chatHistory = [];
+function getChatHistory() { return chatHistory.slice(-10); }
+
+function appendMsg(text, cls) {
+  const container = document.getElementById('chat-messages');
+  const el = document.createElement('div');
+  el.className = `msg ${cls}`;
+  el.innerHTML = text.replace(/\n/g,'<br>');
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+  return el;
+}
+
+function handleChatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function quickAsk(q) {
+  document.getElementById('chat-input').value = q;
+  sendMessage();
+}
+
+// ═══════════════════════ SUBMISSION SCORING ═══════════════════════
+const SYSTEM_SCORER = `You are a brutal, accurate, and fair hiring manager at a top-tier private equity firm in Africa. You are scoring a project submission from Daniel Ifenna, a junior analyst candidate.
+
+Your scoring philosophy:
+- You score like a real PE firm would evaluate an analyst's first deliverable
+- You are honest, specific, and constructive — never vague
+- You penalize: wrong formulas, circular logic, missing key outputs, weak investment thesis, poor memo writing, missing sensitivity analysis
+- You reward: correct mechanics, specific numbers, structured thinking, African market insight, clear recommendation with conviction
+- A score of 90+ means this work could be handed to a partner. A score of 70 means it needs real work. A score below 50 means fundamental misunderstanding.
+
+You must respond with ONLY valid JSON in this exact structure (no markdown, no preamble):
+{
+  "overallScore": <number 0-100>,
+  "grade": "<A+|A|A-|B+|B|B-|C+|C|C-|D|F>",
+  "headline": "<one brutal honest sentence about the work>",
+  "subheadline": "<one sentence on the biggest strength OR the single most important thing to fix>",
+  "rubric": [
+    {"category": "Technical Accuracy", "score": "<X/25>", "comment": "<specific feedback>"},
+    {"category": "Financial Mechanics", "score": "<X/25>", "comment": "<specific feedback>"},
+    {"category": "Investment Thinking", "score": "<X/25>", "comment": "<specific feedback>"},
+    {"category": "Presentation & Clarity", "score": "<X/25>", "comment": "<specific feedback>"}
+  ],
+  "strengths": ["<specific strength 1>", "<specific strength 2>"],
+  "critical_gaps": ["<specific gap 1>", "<specific gap 2>", "<specific gap 3>"],
+  "next_actions": ["<specific action 1>", "<specific action 2>", "<specific action 3>"]
+}`;
+
+async function submitWork() {
+  if (!selectedProj) return;
+  const proj = MODULES.flatMap(m=>m.projects).find(p=>p.id===selectedProj);
+  const whatBuilt = document.getElementById('sub-what-built').value.trim();
+  const numbers = document.getElementById('sub-numbers').value.trim();
+  const thesis = document.getElementById('sub-thesis').value.trim();
+  const challenge = document.getElementById('sub-challenge').value.trim();
+  const timeSpent = document.getElementById('sub-time').value;
+  const checked = Array.from(document.querySelectorAll('#checklist-grid input:checked')).map(c=>c.parentElement.querySelector('span').textContent);
+
+  if (!whatBuilt || !numbers || !thesis) {
+    alert('Please fill in at least: what you built, your key numbers, and your thesis.');
+    return;
+  }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Scoring your work...';
+
+  const prompt = `PROJECT: ${proj.title} (${proj.type}, ${proj.diff})
+EXPECTED DELIVERABLE: ${proj.deliverable}
+EXPECTED TASKS: ${proj.tasks.join(' | ')}
+
+SUBMISSION FROM DANIEL:
+What was built: ${whatBuilt}
+Key numbers/outputs: ${numbers}
+Investment thesis/recommendation: ${thesis}
+Biggest challenge/uncertainty: ${challenge}
+Completed checklist items: ${checked.length > 0 ? checked.join(', ') : 'None checked'}
+Time spent: ${timeSpent || 'Not stated'} hours
+
+Score this submission accurately and brutally. Be specific about what's right and wrong.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM_SCORER,
+        messages: [{ role:'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    let raw = data.content?.[0]?.text || '';
+    raw = raw.replace(/```json|```/g,'').trim();
+    const result = JSON.parse(raw);
+    renderScorecard(result);
+  } catch(e) {
+    alert('Scoring failed. Please try again.');
+    btn.disabled = false;
+    btn.textContent = 'Score My Work →';
+  }
+}
+
+function renderScorecard(r) {
+  document.getElementById('submission-form-area').style.display = 'none';
+  const sc = document.getElementById('scorecard');
+  sc.classList.add('visible');
+
+  const gradeClass = r.grade?.[0] || 'C';
+  document.getElementById('score-circle').className = `score-circle ${gradeClass}`;
+  document.getElementById('score-circle').innerHTML = `${r.overallScore}<span>${r.grade}</span>`;
+  document.getElementById('score-title').textContent = r.headline;
+  document.getElementById('score-sub').textContent = r.subheadline;
+
+  const rubricGrid = document.getElementById('rubric-grid');
+  rubricGrid.innerHTML = (r.rubric||[]).map(item=>`
+    <div class="rubric-item">
+      <div class="rubric-cat">${item.category}</div>
+      <div class="rubric-score">${item.score}</div>
+      <div class="rubric-comment">${item.comment}</div>
+    </div>`).join('');
+
+  const fbSections = document.getElementById('feedback-sections');
+  fbSections.innerHTML = `
+    <div class="fb-section">
+      <h4 class="good">What you got right</h4>
+      <ul class="fb-list good">${(r.strengths||[]).map(s=>`<li>${s}</li>`).join('')}</ul>
+    </div>
+    <div class="fb-section">
+      <h4 class="bad">Critical gaps — fix these before moving on</h4>
+      <ul class="fb-list bad">${(r.critical_gaps||[]).map(g=>`<li>${g}</li>`).join('')}</ul>
+    </div>
+    <div class="fb-section">
+      <h4 class="next">Specific next actions</h4>
+      <ul class="fb-list next">${(r.next_actions||[]).map(a=>`<li>${a}</li>`).join('')}</ul>
+    </div>`;
+
+  sc.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function resetSubmission() {
+  document.getElementById('submission-form-area').style.display = 'block';
+  document.getElementById('scorecard').classList.remove('visible');
+  document.getElementById('submission-form').style.display = 'none';
+  document.querySelectorAll('.proj-select-card').forEach(c => c.classList.remove('selected'));
+  selectedProj = null;
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('submit-btn').textContent = 'Score My Work →';
+}
+
+// ═══════════════════════ INIT ═══════════════════════
+renderCurriculum();
+renderInterviews();
+renderRoadmap();
+renderSubmissionGrid();
+</script>
+</body>
+</html>
